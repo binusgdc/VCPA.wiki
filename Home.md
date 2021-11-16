@@ -45,7 +45,7 @@ Clone VCPA repository and install require package
 Disini saya menggunakan GitHub Desktop
 Klik mouse kiri di tempat saya membuat kotak merah
 
-![](https://cdn.discordapp.com/attachments/693734786052784158/910076479524724747/github1.jpg =250x250)
+![](https://cdn.discordapp.com/attachments/693734786052784158/910076479524724747/github1.jpg)
 
 Lalu klik Add > Clone repository
 
