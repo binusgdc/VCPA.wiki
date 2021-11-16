@@ -49,7 +49,7 @@ Klik mouse kiri di tempat saya membuat kotak merah
 
 Lalu klik Add > Clone repository
 
-![](https://cdn.discordapp.com/attachments/693734786052784158/910076705895485440/github2.jpg)
+![](https://cdn.discordapp.com/attachments/693734786052784158/910076705895485440/github2.jpg = 962x664)
 
 Lalu klik Clone setelah memilih VCPA (disini saya sudah pernah clone VCPA jadi saya memiliki folder Bernama VCPA yang sudah memiliki isi sehingga saya tidak bisa clone lagi). Pastikan juga kalian save repo VCPA difolder yang kalian tau (bukan file asal-asalan)
 
