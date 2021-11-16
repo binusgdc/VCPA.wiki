@@ -45,46 +45,15 @@ Clone VCPA repository and install require package
 Disini saya menggunakan GitHub Desktop
 Klik mouse kiri di tempat saya membuat kotak merah
 
-
-
-
-
-
-
-
-
-
-
-
-
+![](https://cdn.discordapp.com/attachments/693734786052784158/910076479524724747/github1.jpg =250x250)
 
 Lalu klik Add > Clone repository
 
-
-
-
-
-
-
-
-
-
-
-
+![](https://cdn.discordapp.com/attachments/693734786052784158/910076705895485440/github2.jpg)
 
 Lalu klik Clone setelah memilih VCPA (disini saya sudah pernah clone VCPA jadi saya memiliki folder Bernama VCPA yang sudah memiliki isi sehingga saya tidak bisa clone lagi). Pastikan juga kalian save repo VCPA difolder yang kalian tau (bukan file asal-asalan)
 
-
-
-
-
-
-
-
-
-
-
-
+![](https://cdn.discordapp.com/attachments/693734786052784158/910077150168764456/github3.jpg)
 
 Buka Command Prompt lalu pindah ke directory dimana kalian menyimpan file VCPA dengan menggunakan cd (change directory) lalu ketik npm install (contoh di gambar).
 
