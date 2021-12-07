@@ -73,6 +73,10 @@ Config.json file berisikan
 }
 ```
 (tinggal di copas)
+
+Sebelum itu untuk membuat link invite bot discord ke dalam server, bot memerlukan beberapa permission
+![](https://cdn.discordapp.com/attachments/874561618401443850/917676972690276372/unknown.png)
+
 > token = token bot
 
 https://discord.com/developers/applications
