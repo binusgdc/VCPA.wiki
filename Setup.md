@@ -1,0 +1,66 @@
+## \*nix Environment
+
+It is recommended to install `nvm` to ease Node version management:
+
+```console```
+$ curl https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh > install.sh
+$ chmod +x ./install.sh
+$ ./install.sh
+```
+
+Refresh the terminal and verify the installation:
+
+```console
+$ command -v nvm
+nvm
+```
+
+Install Node and verify it is at version v16.6.0 or higher:
+
+```console
+$ nvm install node
+$ node --version
+v17.3.0
+```
+
+Clone the repository and install the required packages:
+
+```console
+$ git clone https://github.com/binudgdc/VCPA.git
+$ cd ./VCPA
+$ npm install
+$ npm install -g typescript
+```
+
+Create a `config.json` file to store secrets and IDs:
+
+```console
+$ touch config.json
+```
+
+```json
+{
+	"token": "", // Paste Discord bot token here
+	"serviceLocationWhiteList": [ // This is a list of servers the bot will be in
+		{
+			"guildId": "", // Paste server ID here
+			"ioChannelId": "", // Paste channel ID to be used to issue commands here
+			"commandAccessRoleIds": [ // Choose role(s) that will be needed to use the bot
+				"", // Paste role ID here
+				// ...
+			]
+		},
+		// Add more servers as desired
+	]
+}
+```
+
+Optionally, you may use a [JSON schema validator](https://www.jsonschemavalidator.net/s/A5vR81EE) to validate your
+`config.json` file.
+
+Finally, build and run the source:
+
+```console
+$ tsc
+$ node build/index.js
+```
