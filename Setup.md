@@ -1,3 +1,4 @@
+<a id="nixenv" />
 ## \*nix Environment
 
 It is recommended to install `nvm` to ease Node version management:
@@ -64,3 +65,32 @@ Finally, build and run the source:
 $ tsc
 $ node build/index.js
 ```
+
+<a id="winenv" />
+## Windows Environment
+
+It is highly recommended to [install WSL](https://docs.microsoft.com/en-us/wsl/install) and [use \*nix tools](#nixenv):
+
+```console
+PS> wsl --install
+```
+
+---
+
+[Download](https://nodejs.org/en/download/current/) and run the appropriate installer. **Ensure the version is v16.6.0
+or higher**.
+![](https://cdn.discordapp.com/attachments/874561618401443850/910055118311931934/unknown.png)
+
+<details>
+<summary>
+Installation Procedure
+</summary>
+
+![step1](https://cdn.discordapp.com/attachments/874561618401443850/910055339364347925/unknown.png)
+![step2](https://cdn.discordapp.com/attachments/874561618401443850/910055643182927912/unknown.png)
+![step3](https://cdn.discordapp.com/attachments/874561618401443850/910055787353735188/unknown.png)
+![step4](https://cdn.discordapp.com/attachments/874561618401443850/910055996108455956/unknown.png)
+![step5](https://cdn.discordapp.com/attachments/874561618401443850/910056106154410024/unknown.png)
+![step6](https://cdn.discordapp.com/attachments/874561618401443850/910056232298094642/unknown.png)
+
+</details>
