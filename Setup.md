@@ -2,7 +2,7 @@
 
 It is recommended to install `nvm` to ease Node version management:
 
-```console```
+```console
 $ curl https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh > install.sh
 $ chmod +x ./install.sh
 $ ./install.sh
