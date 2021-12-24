@@ -1,4 +1,5 @@
 <a id="nixenv"></a>
+
 ## \*nix Environment
 
 It is recommended to install `nvm` to ease Node version management:
@@ -66,7 +67,6 @@ $ tsc
 $ node build/index.js
 ```
 
-<a id="winenv" />
 ## Windows Environment
 
 It is highly recommended to [install WSL](https://docs.microsoft.com/en-us/wsl/install) and [use \*nix tools](#nixenv):
@@ -75,9 +75,7 @@ It is highly recommended to [install WSL](https://docs.microsoft.com/en-us/wsl/i
 PS> wsl --install
 ```
 
----
-
-## Windows Environment
+Otherwise, the following steps may be used instead:
 
 [Download](https://nodejs.org/en/download/current/) and run the appropriate installer. **Ensure the version is v16.6.0
 or higher**.
