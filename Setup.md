@@ -1,6 +1,8 @@
+## Project Setup
+
 <a id="nixenv"></a>
 
-## \*nix Environment
+### \*nix Environment
 
 It is recommended to install `nvm` to ease Node version management:
 
@@ -94,3 +96,52 @@ Installation Procedure
 ![wnode6](https://cdn.discordapp.com/attachments/874561618401443850/910056232298094642/unknown.png)
 
 </details>
+
+[Download and install Github Desktop](https://desktop.github.com), then clone the repository.
+
+<details>
+<summary>
+Cloning Procedure
+</summary>
+
+![](https://cdn.discordapp.com/attachments/693734786052784158/910076479524724747/github1.jpg)
+![](https://cdn.discordapp.com/attachments/693734786052784158/910076705895485440/github2.jpg)
+![](https://cdn.discordapp.com/attachments/693734786052784158/910077150168764456/github3.jpg)
+
+</details>
+
+Open the repository root and install the required packages:
+
+```console
+PS> npm install
+PS> npm install -g typescript
+```
+
+Open the repository root in Windows File Explorer and create a `config.json` file to store secrets and IDs:
+
+```json
+{
+	"token": "", // Paste Discord bot token here
+	"serviceLocationWhiteList": [ // This is a list of servers the bot will be in
+		{
+			"guildId": "", // Paste server ID here
+			"ioChannelId": "", // Paste channel ID to be used to issue commands here
+			"commandAccessRoleIds": [ // Choose role(s) that will be needed to use the bot
+				"", // Paste role ID here
+				// ...
+			]
+		},
+		// Add more servers as desired
+	]
+}
+```
+
+Optionally, you may use a [JSON schema validator](https://www.jsonschemavalidator.net/s/A5vR81EE) to validate your
+`config.json` file.
+
+Finally, build and run the source:
+
+```console
+PS> tsc
+PS> node .\build\index.js
+```
