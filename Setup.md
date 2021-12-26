@@ -15,7 +15,7 @@ Setup its OAuth permissions as shown and generate an invite link:
 
 Finally, use the generated bot invite link to invite your bot to your Discord server.
 
-<a id="config\"></a>
+<a id="configjson"></a>
 
 ## `config.json` File Setup
 
