@@ -1,3 +1,99 @@
+## Discord Bot Setup
+
+It is recommended to set up a personal testing bot and Discord server in addition to the main "production" bot and
+Discord server.
+
+[Crate a Discord bot application](https://discord.com/developers/applications).
+
+Setup its OAuth permissions as shown and generate an invite link:
+
+![botinvite0](https://cdn.discordapp.com/attachments/874561618401443850/917676972690276372/unknown.png)
+
+**Keep your bots' token secret.** Treat it as you would your account's password.
+
+![botinvite1](https://cdn.discordapp.com/attachments/693734786052784158/910081059935363112/developerdiscord1.jpg)
+
+Finally, use the generated bot invite link to invite your bot to your Discord server.
+
+<a id="config\"></a>
+
+## `config.json` File Setup
+
+Create a file named `config.json`. This file will contains secrets (such as your bot token) and IDs (such as which
+server and channel would you like the bot to listen to for commands, which roles to allow to use the bot, etc.). The
+file should have the following structure:
+
+```json
+{
+	"token": "",					// Paste Discord bot token here
+	"serviceLocationWhiteList": [	// This is a list of servers the bot will be in
+		{
+			"guildId": "",				// Paste server ID here
+			"ioChannelId": "",			// Paste channel ID to be used to issue commands here
+			"commandAccessRoleIds": [	// Choose role(s) that will be needed to use the bot
+				"",	// Paste role ID here
+					// Add more role Ids as desired
+			]
+		},
+		// Add more servers as desired.
+	]
+}
+```
+
+Optionally, you may use a [JSON schema validator](https://www.jsonschemavalidator.net/s/A5vR81EE) to validate your
+`config.json` file.
+
+The config file schema is as follows, should you prefer to validate with a different tool:
+
+<details>
+<summary>
+Config file schema
+</summary>
+
+```json
+{
+	"type":"object",
+	"properties":{
+		"token":{
+			"type":"string"
+		},
+		"serviceLocationWhiteList":{
+			"type":"array",
+			"items":{
+				"type":"object",
+				"properties":{
+					"guildId":{
+						"type":"string"
+					},
+					"ioChannelId":{
+						"type":"string"
+					},
+					"commandAccessRoleIds":{
+						"type":"array",
+						"items":{
+							"type":"string"
+						}
+					}
+				},
+				"required":[
+					"guildId",
+					"ioChannelId",
+					"commandAccessRoleIds"
+				]
+			}
+		}
+	},
+	"required":[
+		"token",
+		"serviceLocationWhiteList"
+	]
+}
+```
+
+</details>
+
+Keep your `config.json` file somewhere safe in case you need it again in the future.
+
 ## Project Setup
 
 <a id="nixenv"></a>
@@ -36,31 +132,7 @@ $ npm install
 $ npm install -g typescript
 ```
 
-Create a `config.json` file to store secrets and IDs:
-
-```console
-$ touch config.json
-```
-
-```json
-{
-	"token": "", // Paste Discord bot token here
-	"serviceLocationWhiteList": [ // This is a list of servers the bot will be in
-		{
-			"guildId": "", // Paste server ID here
-			"ioChannelId": "", // Paste channel ID to be used to issue commands here
-			"commandAccessRoleIds": [ // Choose role(s) that will be needed to use the bot
-				"", // Paste role ID here
-				// ...
-			]
-		},
-		// Add more servers as desired
-	]
-}
-```
-
-Optionally, you may use a [JSON schema validator](https://www.jsonschemavalidator.net/s/A5vR81EE) to validate your
-`config.json` file.
+[Create a `config.json` file](#configjson) to store secrets and IDs:
 
 Finally, build and run the source:
 
@@ -104,9 +176,9 @@ Installation Procedure
 Cloning Procedure
 </summary>
 
-![](https://cdn.discordapp.com/attachments/693734786052784158/910076479524724747/github1.jpg)
-![](https://cdn.discordapp.com/attachments/693734786052784158/910076705895485440/github2.jpg)
-![](https://cdn.discordapp.com/attachments/693734786052784158/910077150168764456/github3.jpg)
+![ghdclone0](https://cdn.discordapp.com/attachments/693734786052784158/910076479524724747/github1.jpg)
+![ghdclone1](https://cdn.discordapp.com/attachments/693734786052784158/910076705895485440/github2.jpg)
+![ghdclone2](https://cdn.discordapp.com/attachments/693734786052784158/910077150168764456/github3.jpg)
 
 </details>
 
@@ -117,27 +189,7 @@ PS> npm install
 PS> npm install -g typescript
 ```
 
-Open the repository root in Windows File Explorer and create a `config.json` file to store secrets and IDs:
-
-```json
-{
-	"token": "", // Paste Discord bot token here
-	"serviceLocationWhiteList": [ // This is a list of servers the bot will be in
-		{
-			"guildId": "", // Paste server ID here
-			"ioChannelId": "", // Paste channel ID to be used to issue commands here
-			"commandAccessRoleIds": [ // Choose role(s) that will be needed to use the bot
-				"", // Paste role ID here
-				// ...
-			]
-		},
-		// Add more servers as desired
-	]
-}
-```
-
-Optionally, you may use a [JSON schema validator](https://www.jsonschemavalidator.net/s/A5vR81EE) to validate your
-`config.json` file.
+Open the repository root in File Explorer and [create a `config.json`](#configjson) file to store secrets and IDs.
 
 Finally, build and run the source:
 
