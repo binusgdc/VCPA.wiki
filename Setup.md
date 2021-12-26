@@ -33,8 +33,8 @@ file should have the following structure:
             "commandAccessRoleIds": [   // Choose role(s) that will be needed to use the bot
             "", // Paste role ID here
                 // Add more role Ids as desired
-			]
-		},
+            ]
+        },
         // Add more servers as desired.
     ]
 }
