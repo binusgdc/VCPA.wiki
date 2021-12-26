@@ -25,18 +25,18 @@ file should have the following structure:
 
 ```json
 {
-	"token": "",					// Paste Discord bot token here
-	"serviceLocationWhiteList": [	// This is a list of servers the bot will be in
-		{
-			"guildId": "",				// Paste server ID here
-			"ioChannelId": "",			// Paste channel ID to be used to issue commands here
-			"commandAccessRoleIds": [	// Choose role(s) that will be needed to use the bot
-				"",	// Paste role ID here
-					// Add more role Ids as desired
+    "token": "",                        // Paste Discord bot token here
+    "serviceLocationWhiteList": [       // This is a list of servers the bot will be in
+        {
+            "guildId": "",              // Paste server ID here
+            "ioChannelId": "",          // Paste channel ID to be used to issue commands here
+            "commandAccessRoleIds": [   // Choose role(s) that will be needed to use the bot
+            "", // Paste role ID here
+                // Add more role Ids as desired
 			]
 		},
-		// Add more servers as desired.
-	]
+        // Add more servers as desired.
+    ]
 }
 ```
 
@@ -52,42 +52,43 @@ Config file schema
 
 ```json
 {
-	"type":"object",
-	"properties":{
-		"token":{
-			"type":"string"
-		},
-		"serviceLocationWhiteList":{
-			"type":"array",
-			"items":{
-				"type":"object",
-				"properties":{
-					"guildId":{
-						"type":"string"
-					},
-					"ioChannelId":{
-						"type":"string"
-					},
-					"commandAccessRoleIds":{
-						"type":"array",
-						"items":{
-							"type":"string"
-						}
-					}
-				},
-				"required":[
-					"guildId",
-					"ioChannelId",
-					"commandAccessRoleIds"
-				]
-			}
-		}
-	},
-	"required":[
-		"token",
-		"serviceLocationWhiteList"
-	]
-}
+    "type": "object",
+    "properties": {
+        "token": {
+            "type": "string"
+        },
+        "serviceLocationWhiteList": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "guildId": {
+                        "type": "string"
+                    },
+                    "ioChannelId": {
+                        "type": "string"
+                    },
+                    "commandAccessRoleIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "guildId",
+                    "ioChannelId",
+                    "commandAccessRoleIds"
+                ]
+            }
+        }
+    },
+    "required": [
+        "token",
+        "serviceLocationWhiteList"
+    ],
+    "additionalProperties": false
+}}
 ```
 
 </details>
