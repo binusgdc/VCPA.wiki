@@ -88,7 +88,7 @@ Config file schema
         "serviceLocationWhiteList"
     ],
     "additionalProperties": false
-}}
+}
 ```
 
 </details>
