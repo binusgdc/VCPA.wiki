@@ -141,7 +141,7 @@ $ tsc
 $ node build/index.js
 ```
 
-## Windows Environment
+### Windows Environment
 
 It is highly recommended to [install WSL](https://docs.microsoft.com/en-us/wsl/install) and [use \*nix tools](#nixenv):
 
