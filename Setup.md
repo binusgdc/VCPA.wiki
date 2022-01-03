@@ -36,11 +36,26 @@ file should have the following structure:
             ]
         },
         // Add more servers as desired.
-    ]
+    ],
+
+    "bgdc": { // Create a copy of the sheets and change the IDs for testing purposes, otherwise leave these IDs as-is
+        "msSessionsSheetId": "1WIQQltSMUtSGrN4J-1u6_2vjj7UxeVOj2DqyZVlBZlE",
+        "msSessionsSubjectRanges": {
+            "PROGA": "MsSessions!B27:K53",
+            "PROGB": "MsSessions!B56:K81",
+            "DESG": "MsSessions!B84:K109",
+            "A2D": "MsSessions!B112:K138",
+            "A3D": "MsSessions!B141:K166",
+            "SND": "MsSessions!B169:K194"
+        },
+
+        "attdetCsvGdriveFolderId": "1CjW7NGcleH8qr_0pndqinpWF2M-OaAEiaYGB7BUUxUPNST2vMKM57874XpJHB0VhtoOm8lbl",
+        "procdetCsvGdriveFolderId": "1JxIY4ufB4LEAmL0olV-GftWV3xq6YNdZYjL5zndn4_bTjuOlHYf8B_TjB9veMaLFBVBb0scH"
+    }
 }
 ```
 
-Optionally, you may use a [JSON schema validator](https://www.jsonschemavalidator.net/s/A5vR81EE) to validate your
+Optionally, you may use a [JSON schema validator](https://www.jsonschemavalidator.net/s/axwYvEOQ) to validate your
 `config.json` file.
 
 The config file schema is as follows, should you prefer to validate with a different tool:
@@ -53,6 +68,7 @@ Config file schema
 ```json
 {
     "type": "object",
+    "additionalProperties": false,
     "properties": {
         "token": {
             "type": "string"
@@ -81,19 +97,95 @@ Config file schema
                     "commandAccessRoleIds"
                 ]
             }
+        },
+        "bgdc": {
+            "type": "object",
+            "properties": {
+                "msSessionsSheetId": {
+                    "type": "string"
+                },
+                "msSessionsSubjectRanges": {
+                    "type": "object",
+                    "properties": {
+                        "PROGA": {
+                            "type": "string"
+                        },
+                        "PROGB": {
+                            "type": "string"
+                        },
+                        "DESG": {
+                            "type": "string"
+                        },
+                        "A2D": {
+                            "type": "string"
+                        },
+                        "A3D": {
+                            "type": "string"
+                        },
+                        "SND": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "PROGA",
+                        "PROGB",
+                        "DESG",
+                        "A2D",
+                        "A3D",
+                        "SND"
+                    ]
+                },
+                "attdetCsvGdriveFolderId": {
+                    "type": "string"
+                },
+                "procdetCsvGdriveFolderId": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "msSessionsSheetId",
+                "msSessionsSubjectRanges",
+                "attdetCsvGdriveFolderId",
+                "procdetCsvGdriveFolderId"
+            ]
         }
     },
     "required": [
         "token",
-        "serviceLocationWhiteList"
-    ],
-    "additionalProperties": false
+        "serviceLocationWhiteList",
+        "bgdc"
+    ]
 }
 ```
 
 </details>
 
 Keep your `config.json` file somewhere safe in case you need it again in the future.
+
+<a id="gcredsjson"></a>
+
+## `gcreds.json` File Setup
+
+This project contains features which rely on several Google APIs on the Google Cloud Platform.
+
+[Create a GCP project](https://console.cloud.google.com/cloud-resource-manager):
+![gcp00project](https://imgur.com/a/I2vey13)
+
+[Enable the Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com):
+![gcp01driveapi](https://imgur.com/a/uQsHipw)
+
+[Enable the Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com):
+![gcp02sheetapi](https://imgur.com/a/P9rNaNB)
+
+[Create a service account](https://console.cloud.google.com/iam-admin/serviceaccounts):
+![gcp03servicecreate](https://imgur.com/a/j5TQrgX)
+![gcp04servicerole](https://imgur.com/a/I1iydUh)
+
+Generate a key pair:
+![gcp05servicegenkey](https://imgur.com/a/2RkjE7E)
+![gcp06servicesavekey](https://imgur.com/a/uo73pri)
+
+Rename it to `gcreds.json`. **Keep this file somewhere safe.**
 
 ## Project Setup
 
@@ -133,9 +225,11 @@ $ npm install
 $ npm install -g typescript
 ```
 
-[Create a `config.json` file](#configjson) to store secrets and IDs:
+[Create a `config.json` file](#configjson) to store secrets and IDs.
 
-Finally, build and run the source:
+[Obtain a `gcreds.json` file](#gcredsjson).
+
+Finally, build and run the project:
 
 ```console
 $ tsc
@@ -191,6 +285,8 @@ PS> npm install -g typescript
 ```
 
 Open the repository root in File Explorer and [create a `config.json`](#configjson) file to store secrets and IDs.
+
+[Obtain a `gcreds.json`](#gcredsjson)] file.
 
 Finally, build and run the source:
 
